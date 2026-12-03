@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Key (KET) Reading & Writing Practice — Set 2</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #b91c1c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--card);
+            padding: 24px 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .section-card {
+            background: var(--card);
+            padding: 24px 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg);
+        }
+        .instructions {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+        }
+        .notice-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .question-block {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fcfcfd;
+        }
+        .notice-box {
+            background: #f0fdfa;
+            border: 2px solid #14b8a6;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            text-align: center;
+            color: #134e4a;
+        }
+        .options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .options label:hover {
+            background: #f1f5f9;
+        }
+        .options input[type="radio"] {
+            margin-top: 4px;
+        }
+        .cloze-text {
+            font-size: 1.05rem;
+            line-height: 2.1;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        select.cloze-select {
+            font-size: 0.95rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+        }
+        input.open-cloze {
+            width: 110px;
+            font-size: 0.95rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            font-weight: 600;
+            text-align: center;
+        }
+        .feedback-msg {
+            margin-top: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+        .is-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+        }
+        .is-wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+        }
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 30px 0 16px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-check {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-check:hover {
+            background: var(--primary-hover);
+        }
+        .btn-reset {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+        #score-banner {
+            display: none;
+            text-align: center;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: #f0fdfa;
+            border: 2px solid var(--primary);
+            color: #134e4a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>A2 Key (KET) — Reading &amp; Use of English Practice (Set 2)</h1>
+        <p>Complete Parts 1, 4, and 5 below, then click <strong>Check Answers</strong> to see your score and explanations.</p>
+    </header>
+
+    <div id="score-banner"></div>
+
+    <!-- PART 1 -->
+    <section class="section-card">
+        <h2 class="section-title">Part 1: Notices &amp; Short Messages (Questions 1–5)</h2>
+        <p class="instructions">For each question, choose the correct answer (A, B, or C).</p>
+
+        <div class="notice-grid">
+            <!-- Q1 -->
+            <div class="question-block" id="q1-block">
+                <div class="notice-box">
+                    CINEMA TICKETS<br>
+                    Book online before 5 p.m. to get a 20% discount on evening shows. Full price applies at the ticket office.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> <span><strong>A</strong> Evening tickets are cheaper if you buy them on the internet early enough.</span></label>
+                    <label><input type="radio" name="q1" value="B"> <span><strong>B</strong> You can get a 20% discount at the ticket office after 5 p.m.</span></label>
+                    <label><input type="radio" name="q1" value="C"> <span><strong>C</strong> All cinema tickets cost 20% less if you book online.</span></label>
+                </div>
+                <div class="feedback-msg" id="q1-fb"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-block" id="q2-block">
+                <div class="notice-box">
+                    Hi Dad,<br>
+                    Coach practice finished early today, so I'm taking the 4:15 bus instead of the 5:00 one. No need to pick me up from the station.<br>
+                    — Toby
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> <span><strong>A</strong> Toby wants his dad to meet him at the station at 4:15.</span></label>
+                    <label><input type="radio" name="q2" value="B"> <span><strong>B</strong> Toby is coming home earlier than usual by bus.</span></label>
+                    <label><input type="radio" name="q2" value="C"> <span><strong>C</strong> Toby missed the 4:15 bus because practice ran late.</span></label>
+                </div>
+                <div class="feedback-msg" id="q2-fb"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-block" id="q3-block">
+                <div class="notice-box">
+                    STAFF CAR PARK<br>
+                    Visitors must not leave their vehicles here between 8 a.m. and 6 p.m. Monday to Friday.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> <span><strong>A</strong> Visitors are never allowed to use this car park.</span></label>
+                    <label><input type="radio" name="q3" value="B"> <span><strong>B</strong> Only staff can park here during weekday working hours.</span></label>
+                    <label><input type="radio" name="q3" value="C"> <span><strong>C</strong> Staff must move their cars before 6 p.m. every day.</span></label>
+                </div>
+                <div class="feedback-msg" id="q3-fb"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-block" id="q4-block">
+                <div class="notice-box">
+                    GUITAR LESSONS<br>
+                    Beginners welcome! Instruments provided for your first two classes. Call Dan on 07700 900831 for details.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> <span><strong>A</strong> You must own a guitar before starting these lessons.</span></label>
+                    <label><input type="radio" name="q4" value="B"> <span><strong>B</strong> Only experienced players can join Dan's classes.</span></label>
+                    <label><input type="radio" name="q4" value="C"> <span><strong>C</strong> New students can borrow a guitar for their initial lessons.</span></label>
+                </div>
+                <div class="feedback-msg" id="q4-fb"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-block" id="q5-block">
+                <div class="notice-box">
+                    MUSEUM CAFÉ<br>
+                    Please pay at the counter before taking a seat. Waiters will bring hot food to your table.
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> <span><strong>A</strong> Customers should sit down first and order from a waiter.</span></label>
+                    <label><input type="radio" name="q5" value="B"> <span><strong>B</strong> You have to pay for your meal prior to choosing a table.</span></label>
+                    <label><input type="radio" name="q5" value="C"> <span><strong>C</strong> Customers must collect their hot food from the counter.</span></label>
+                </div>
+                <div class="feedback-msg" id="q5-fb"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PART 4 -->
+    <section class="section-card">
+        <h2 class="section-title">Part 4: Multiple-Choice Cloze (Questions 6–11)</h2>
+        <p class="instructions">Read the text about a teenage photographer and choose the correct word for each space.</p>
+
+        <div class="cloze-text">
+            <strong>Wildlife Photography</strong><br>
+            Hannah received her first digital camera on her fourteenth birthday. She immediately began taking photos of birds and insects in her garden and soon 
+            <strong>(6)</strong> <select id="q6" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="decided">decided</option>
+                <option value="thought">thought</option>
+                <option value="agreed">agreed</option>
+            </select> 
+            to join a local photography club. Every weekend, members of the club 
+            <strong>(7)</strong> <select id="q7" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="spend">spend</option>
+                <option value="pass">pass</option>
+                <option value="take">take</option>
+            </select> 
+            several hours walking through nearby forests looking for animals. Hannah says that wildlife photography teaches you to be patient because you often have to 
+            <strong>(8)</strong> <select id="q8" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="wait">wait</option>
+                <option value="stay">stay</option>
+                <option value="keep">keep</option>
+            </select> 
+            quietly for a long time before an animal appears. Last month, one of her pictures of a red fox 
+            <strong>(9)</strong> <select id="q9" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="appeared">appeared</option>
+                <option value="showed">showed</option>
+                <option value="looked">looked</option>
+            </select> 
+            in a regional nature magazine. Hannah was thrilled and now wants to 
+            <strong>(10)</strong> <select id="q10" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="improve">improve</option>
+                <option value="increase">increase</option>
+                <option value="grow">grow</option>
+            </select> 
+            her skills even further by taking a summer course. She dreams of travelling around the world to photograph rare animals in the 
+            <strong>(11)</strong> <select id="q11" class="cloze-select">
+                <option value="">-- select --</option>
+                <option value="future">future</option>
+                <option value="next">next</option>
+                <option value="tomorrow">tomorrow</option>
+            </select>.
+        </div>
+        <div class="feedback-msg" id="part4-fb" style="margin-top: 14px;"></div>
+    </section>
+
+    <!-- PART 5 -->
+    <section class="section-card">
+        <h2 class="section-title">Part 5: Open Cloze (Questions 12–16)</h2>
+        <p class="instructions">Write <strong>ONE</strong> word for each gap in the email below.</p>
+
+        <div class="cloze-text">
+            From: Lucas<br>
+            To: Emma<br><br>
+            Hi Emma,<br>
+            Thank you very much 
+            <strong>(12)</strong> <input type="text" id="q12" class="open-cloze" placeholder="1 word" autocomplete="off"> 
+            the lovely birthday present you sent me! I started reading the book yesterday evening and I really like 
+            <strong>(13)</strong> <input type="text" id="q13" class="open-cloze" placeholder="1 word" autocomplete="off"> 
+            story so far. Next Saturday, I'm having a small party at my house 
+            <strong>(14)</strong> <input type="text" id="q14" class="open-cloze" placeholder="1 word" autocomplete="off"> 
+            celebrate with a few friends. It starts at 7:00 p.m., and my parents are going 
+            <strong>(15)</strong> <input type="text" id="q15" class="open-cloze" placeholder="1 word" autocomplete="off"> 
+            make homemade pizzas for everyone. Let me know if you 
+            <strong>(16)</strong> <input type="text" id="q16" class="open-cloze" placeholder="1 word" autocomplete="off"> 
+            come!<br><br>
+            See you soon,<br>
+            Lucas
+        </div>
+        <div class="feedback-msg" id="part5-fb" style="margin-top: 14px;"></div>
+    </section>
+
+    <div class="controls">
+        <button class="btn-check" onclick="checkAll()">Check Answers</button>
+        <button class="btn-reset" onclick="resetAll()">Reset Exercise</button>
+    </div>
+</div>
+
+<script>
+    const part1Key = {
+        q1: { ans: "A", exp: "Correct: A (Online booking before 5 p.m. gives 20% off evening shows)." },
+        q2: { ans: "B", exp: "Correct: B (He is taking the 4:15 bus instead of the 5:00 one)." },
+        q3: { ans: "B", exp: "Correct: B (Visitors cannot park there 8 a.m.–6 p.m., Mon–Fri)." },
+        q4: { ans: "C", exp: "Correct: C ('Instruments provided for your first two classes')." },
+        q5: { ans: "B", exp: "Correct: B ('Pay at the counter before taking a seat')." }
+    };
+
+    const part4Key = {
+        q6: "decided",
+        q7: "spend",
+        q8: "wait",
+        q9: "appeared",
+        q10: "improve",
+        q11: "future"
+    };
+
+    const part5Key = {
+        q12: ["for"],
+        q13: ["the"],
+        q14: ["to"],
+        q15: ["to"],
+        q16: ["can"]
+    };
+
+    function checkAll() {
+        let score = 0;
+        const total = 16;
+
+        // Check Part 1
+        for (let q in part1Key) {
+            const block = document.getElementById(q + "-block");
+            const fb = document.getElementById(q + "-fb");
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            block.classList.remove("is-correct", "is-wrong");
+
+            if (selected && selected.value === part1Key[q].ans) {
+                score++;
+                block.classList.add("is-correct");
+                fb.textContent = "✓ " + part1Key[q].exp;
+                fb.style.color = "var(--correct-text)";
+            } else {
+                block.classList.add("is-wrong");
+                fb.textContent = "✗ " + part1Key[q].exp;
+                fb.style.color = "var(--wrong-text)";
+            }
+            fb.style.display = "block";
+        }
+
+        // Check Part 4
+        let p4Feedback = [];
+        for (let q in part4Key) {
+            const sel = document.getElementById(q);
+            sel.classList.remove("is-correct", "is-wrong");
+            if (sel.value === part4Key[q]) {
+                score++;
+                sel.classList.add("is-correct");
+            } else {
+                sel.classList.add("is-wrong");
+                p4Feedback.push(`(${q.replace('q','')}) ${part4Key[q]}`);
+            }
+        }
+        const p4FbEl = document.getElementById("part4-fb");
+        if (p4Feedback.length === 0) {
+            p4FbEl.textContent = "✓ All answers in Part 4 are correct!";
+            p4FbEl.style.color = "var(--correct-text)";
+        } else {
+            p4FbEl.textContent = "Correct answers for missed gaps: " + p4Feedback.join(" | ");
+            p4FbEl.style.color = "var(--wrong-text)";
+        }
+        p4FbEl.style.display = "block";
+
+        // Check Part 5
+        let p5Feedback = [];
+        for (let q in part5Key) {
+            const inp = document.getElementById(q);
+            const val = inp.value.trim().toLowerCase();
+            inp.classList.remove("is-correct", "is-wrong");
+            if (part5Key[q].includes(val)) {
+                score++;
+                inp.classList.add("is-correct");
+            } else {
+                inp.classList.add("is-wrong");
+                p5Feedback.push(`(${q.replace('q','')}) ${part5Key[q][0]}`);
+            }
+        }
+        const p5FbEl = document.getElementById("part5-fb");
+        if (p5Feedback.length === 0) {
+            p5FbEl.textContent = "✓ All answers in Part 5 are correct!";
+            p5FbEl.style.color = "var(--correct-text)";
+        } else {
+            p5FbEl.textContent = "Correct answers for missed gaps: " + p5Feedback.join(" | ");
+            p5FbEl.style.color = "var(--wrong-text)";
+        }
+        p5FbEl.style.display = "block";
+
+        // Banner
+        const banner = document.getElementById("score-banner");
+        const pct = Math.round((score / total) * 100);
+        banner.textContent = `Your Score: ${score} / ${total} (${pct}%)`;
+        banner.style.display = "block";
+        banner.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetAll() {
+        document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+        document.querySelectorAll('.question-block').forEach(el => el.classList.remove("is-correct", "is-wrong"));
+        document.querySelectorAll('.cloze-select').forEach(el => {
+            el.value = "";
+            el.classList.remove("is-correct", "is-wrong");
+        });
+        document.querySelectorAll('.open-cloze').forEach(el => {
+            el.value = "";
+            el.classList.remove("is-correct", "is-wrong");
+        });
+        document.querySelectorAll('.feedback-msg').forEach(el => el.style.display = "none");
+        document.getElementById("score-banner").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
